@@ -78,4 +78,14 @@ public class Car {
     public int hashCode() {
         return Objects.hash(id, model, series, user);
     }
+
+    @Override
+    public String toString() {
+        return "Car{" +
+                "id=" + id +
+                ", model='" + model + '\'' +
+                ", series=" + series +
+                ", user=" + user +
+                '}';
+    }
 }

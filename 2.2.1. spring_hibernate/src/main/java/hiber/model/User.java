@@ -1,6 +1,16 @@
 package hiber.model;
 
-import javax.persistence.*;
+
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.persistence.Id;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Column;
+import javax.persistence.OneToOne;
+import javax.persistence.JoinColumn;
+import javax.persistence.CascadeType;
+
 
 @Entity
 @Table(name = "users")
@@ -33,13 +43,6 @@ public class User {
     }
 
 
-    public User(String firstName, String lastName, String email, Car car) {
-        this.email = email;
-        this.car = car;
-        this.lastName = lastName;
-        this.id = id;
-        this.firstName = firstName;
-    }
 
 
     public Long getId() {
@@ -76,6 +79,10 @@ public class User {
 
     public Car getCar() {
         return car;
+    }
+
+    public void setCar(Car car) {
+        this.car = car;
     }
 
     @Override
